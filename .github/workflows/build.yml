@@ -14,8 +14,8 @@ jobs:
           ndk-version: r28c
       - name: Compilar y empaquetar
         run: |
-          xmake f -y -p android -a arm64-v8a -m release --ndk=${{ steps.ndk.outputs.ndk-path }}
-          xmake -y
+          xmake f -y -vD -p android -a arm64-v8a -m release --ndk=${{ steps.ndk.outputs.ndk-path }}
+          xmake -y -vD
           cp build/android/arm64-v8a/release/libTrimIcons.so .
           zip TrimIcons.levipack manifest.json libTrimIcons.so
       - uses: actions/upload-artifact@v5
